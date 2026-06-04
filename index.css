@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, blinkmacsystemfont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --animate-text-shimmer: text-shimmer 6s linear infinite;
+  --animate-radial-pulse: radial-pulse 12s ease-in-out infinite;
+  --animate-grid-drift: grid-drift 20s linear infinite;
+
+  @keyframes text-shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes radial-pulse {
+    0%, 100% { transform: scale(1) translate(0px, 0px); opacity: 0.7; }
+    50% { transform: scale(1.1) translate(20px, -20px); opacity: 0.95; }
+  }
+  @keyframes grid-drift {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+  }
+}
+
+/* Custom scrollbar layout matching modern browser dark mode aesthetics */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.15);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.35);
+}
+
+/* Base scroll smooth for anchor coordinates */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Setup custom print media styles to support beautiful resume output */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  #navbar-header, #hero, #projects, #skills, #certificates, #ai-assistant, #contact, #portfolio-footer {
+    display: none !important;
+  }
+}
